@@ -9,6 +9,46 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fotos dos produtos: referencias estaticas de todas as imagens do catalogo.
+     Elas ficam escritas por extenso aqui e no campo imgs de cada produto para que
+     qualquer exportacao (inclusive copiar so o index.html para o GitHub Pages)
+     leve junto as 36 fotos dos 19 produtos, e nao apenas a imagem principal do topo. -->
+<link rel="prefetch" as="image" href="assets/products/camisa-summer-rosa-1.webp">
+<link rel="prefetch" as="image" href="assets/products/camisa-summer-rosa-2.webp">
+<link rel="prefetch" as="image" href="assets/products/short-summer-rosa-1.webp">
+<link rel="prefetch" as="image" href="assets/products/short-summer-rosa-2.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-gabi-branco-1.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-gabi-branco-2.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-leo-branco-1.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-leo-branco-2.webp">
+<link rel="prefetch" as="image" href="assets/products/top-tube-azul-bebe-1.webp">
+<link rel="prefetch" as="image" href="assets/products/top-tube-azul-bebe-2.webp">
+<link rel="prefetch" as="image" href="assets/products/saia-longa-beatriz-preta-1.webp">
+<link rel="prefetch" as="image" href="assets/products/saia-longa-beatriz-preta-2.webp">
+<link rel="prefetch" as="image" href="assets/products/vestido-bianca-vermelho-1.webp">
+<link rel="prefetch" as="image" href="assets/products/conjunto-duda-branco-1.webp">
+<link rel="prefetch" as="image" href="assets/products/conjunto-duda-branco-2.webp">
+<link rel="prefetch" as="image" href="assets/products/conjunto-duda-bordo-1.webp">
+<link rel="prefetch" as="image" href="assets/products/conjunto-duda-bordo-2.webp">
+<link rel="prefetch" as="image" href="assets/products/conjunto-duda-preto-1.webp">
+<link rel="prefetch" as="image" href="assets/products/conjunto-duda-preto-2.webp">
+<link rel="prefetch" as="image" href="assets/products/vestido-natalia-branco-1.webp">
+<link rel="prefetch" as="image" href="assets/products/vestido-natalia-branco-2.webp">
+<link rel="prefetch" as="image" href="assets/products/vestido-natalia-preto-1.webp">
+<link rel="prefetch" as="image" href="assets/products/vestido-ludmila-off-white-1.webp">
+<link rel="prefetch" as="image" href="assets/products/vestido-ludmila-off-white-2.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-ludmila-azul-marinho-1.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-ludmila-azul-marinho-2.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-ludmila-marrom-1.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-ludmila-marrom-2.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-gabi-preto-1.webp">
+<link rel="prefetch" as="image" href="assets/products/cropped-gabi-preto-2.webp">
+<link rel="prefetch" as="image" href="assets/products/top-tube-rosa-bebe-1.webp">
+<link rel="prefetch" as="image" href="assets/products/top-tube-rosa-bebe-2.webp">
+<link rel="prefetch" as="image" href="assets/products/top-tube-branco-1.webp">
+<link rel="prefetch" as="image" href="assets/products/top-tube-branco-2.webp">
+<link rel="prefetch" as="image" href="assets/products/top-tube-preto-1.webp">
+<link rel="prefetch" as="image" href="assets/products/top-tube-preto-2.webp">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Cor base da loja: #9B0C0C. Esquema fixo em claro de propósito — no modo
@@ -457,25 +497,25 @@ footer a:hover{color:#fff}
 var WHATSAPP = "5584999792465";
 var TROCA = "7 dias para troca. Obs.: as cores podem variar conforme a tela do seu dispositivo.";
 var PRODUCTS = [
-  {slug:"camisa-summer-rosa",name:"Camisa Summer Rosa",category:"Camisas",price:10990,colors:["Rosa"],sizes:["Único (36 ao 40)"],available:true,featured:true,photos:2,desc:"A camisa que traduz leveza e estilo em um só look. A Camisa Summer Rosa traz o clássico das listras em um tecido de tricoline 100% algodão, leve, respirável e com toque macio. Ideal para os dias de calor, combina conforto e sofisticação com um visual descomplicado e moderno. Use aberta com top e shortinho pra um mood mais despojado, ou fechada e com calça para um toque mais elegante. Modelagem soltinha e confortável, listras finas que alongam a silhueta e alta durabilidade. Composição: 100% algodão (tricoline). Tamanho único: veste do 36 ao 40. " + TROCA},
-  {slug:"short-summer-rosa",name:"Short Summer Rosa",category:"Shorts",price:7990,colors:["Rosa"],sizes:[],available:true,featured:true,photos:2,desc:"Short listrado em rosa, da linha Summer da BHRISA. Combina com a Camisa Summer Rosa para um conjunto leve e moderno, perfeito para os dias quentes. " + TROCA},
-  {slug:"cropped-gabi-branco",name:"Cropped Gabi Branco",category:"Croppeds",price:6990,colors:["Branco"],sizes:[],available:true,featured:true,photos:2,grupo:"gabi",desc:"Cropped Gabi na cor branca, peça curinga da BHRISA para montar looks do dia a dia à produção da noite. " + TROCA},
-  {slug:"cropped-leo-branco",name:"Cropped Leó Branco",category:"Croppeds",price:7990,colors:["Branco"],sizes:[],available:true,featured:true,photos:2,desc:"Cropped Leó na cor branca, básico e versátil para combinar com tudo. " + TROCA},
-  {slug:"top-tube-azul-bebe",name:"Top Tube Azul Bebê",category:"Croppeds",price:5990,colors:["Azul bebê"],sizes:[],available:true,featured:true,photos:2,grupo:"toptube",desc:"Top tube (tomara que caia) em azul bebê, justo e moderno, para looks fresquinhos de verão. " + TROCA},
-  {slug:"saia-longa-beatriz-preta",name:"Saia Longa Beatriz Preta",category:"Saias",price:7990,colors:["Preto"],sizes:[],available:true,featured:true,photos:2,desc:"Saia longa Beatriz na cor preta, elegante e fluida para produções do dia à noite. " + TROCA},
-  {slug:"vestido-bianca-vermelho",name:"Vestido Bianca Vermelho",category:"Vestidos",price:11990,colors:["Vermelho"],sizes:[],available:true,featured:true,photos:1,desc:"Vestido Bianca em vermelho, a peça de impacto da coleção para ocasiões especiais. " + TROCA},
-  {slug:"conjunto-duda-branco",name:"Conjunto Duda Branco",category:"Conjuntos",price:14990,colors:["Branco"],sizes:["PP","P"],available:true,featured:true,photos:2,grupo:"duda",desc:"O Conjunto Duda é a escolha perfeita pra quem ama um visual moderno, ousado e cheio de atitude. Composto por cropped de modelagem justa e saia curta, ele valoriza a silhueta de forma marcante e atual. A sobreposição em tule leve cria um efeito de transparência sofisticado, trazendo informação de moda e elevando a produção. Por ter forma pequena e comprimento curto, é ideal pra quem busca um look fashionista, perfeito para ocasiões noturnas, festas ou produções mais ousadas. Tamanho: PP/P – veste 34 ao 36. Atenção: forma pequena. " + TROCA},
-  {slug:"conjunto-duda-bordo",name:"Conjunto Duda Bordô",category:"Conjuntos",price:14990,colors:["Bordô"],sizes:["PP","P"],available:true,featured:false,photos:2,grupo:"duda",desc:"O Conjunto Duda é a escolha perfeita pra quem ama um visual moderno, ousado e cheio de atitude. Composto por cropped de modelagem justa e saia curta, com sobreposição em tule leve que cria um efeito de transparência sofisticado. Forma pequena e comprimento curto: ideal para ocasiões noturnas, festas ou produções mais ousadas. Tamanho: PP/P – veste 34 ao 36. Atenção: forma pequena. " + TROCA},
-  {slug:"conjunto-duda-preto",name:"Conjunto Duda Preto",category:"Conjuntos",price:14990,colors:["Preto"],sizes:["PP","P"],available:true,featured:false,photos:2,grupo:"duda",desc:"O Conjunto Duda é a escolha perfeita pra quem ama um visual moderno, ousado e cheio de atitude. Composto por cropped de modelagem justa e saia curta, com sobreposição em tule leve que cria um efeito de transparência sofisticado. Forma pequena e comprimento curto: ideal para ocasiões noturnas, festas ou produções mais ousadas. Tamanho: PP/P – veste 34 ao 36. Atenção: forma pequena. " + TROCA},
-  {slug:"vestido-natalia-branco",name:"Vestido Natália Branco",category:"Vestidos",price:14990,colors:["Branco"],sizes:[],available:true,featured:false,photos:2,grupo:"natalia",desc:"Vestido Natália na cor branca, leve e elegante para dias de sol e ocasiões especiais. " + TROCA},
-  {slug:"vestido-natalia-preto",name:"Vestido Natália Preto",category:"Vestidos",price:14990,colors:["Preto"],sizes:[],available:true,featured:false,photos:1,grupo:"natalia",desc:"Vestido Natália na cor preta, clássico e sofisticado para qualquer ocasião. " + TROCA},
-  {slug:"vestido-ludmila-off-white",name:"Vestido Ludmila Off White",category:"Vestidos",price:11990,colors:["Off white"],sizes:[],available:true,featured:false,photos:2,desc:"Vestido Ludmila em off white, delicado e versátil para montar produções leves. " + TROCA},
-  {slug:"cropped-ludmila-azul-marinho",name:"Cropped Ludmila Azul Marinho",category:"Croppeds",price:7990,colors:["Azul marinho"],sizes:[],available:false,featured:false,photos:2,grupo:"ludmilac",desc:"Cropped Ludmila de alcinha em azul marinho. " + TROCA},
-  {slug:"cropped-ludmila-marrom",name:"Cropped Ludmila Marrom",category:"Croppeds",price:7990,colors:["Marrom"],sizes:[],available:false,featured:false,photos:2,grupo:"ludmilac",desc:"Cropped Ludmila de alcinha em marrom. " + TROCA},
-  {slug:"cropped-gabi-preto",name:"Cropped Gabi Preto",category:"Croppeds",price:6990,colors:["Preto"],sizes:[],available:false,featured:false,photos:2,grupo:"gabi",desc:"Cropped Gabi na cor preta, peça curinga para montar looks do dia a dia à noite. " + TROCA},
-  {slug:"top-tube-rosa-bebe",name:"Top Tube Rosa Bebê",category:"Croppeds",price:5990,colors:["Rosa bebê"],sizes:[],available:false,featured:false,photos:2,grupo:"toptube",desc:"Top tube (tomara que caia) em rosa bebê, justo e moderno. " + TROCA},
-  {slug:"top-tube-branco",name:"Top Tube Branco",category:"Croppeds",price:5990,colors:["Branco"],sizes:[],available:false,featured:false,photos:2,grupo:"toptube",desc:"Top tube (tomara que caia) em branco, básico que combina com tudo. " + TROCA},
-  {slug:"top-tube-preto",name:"Top Tube Preto",category:"Croppeds",price:5990,colors:["Preto"],sizes:[],available:false,featured:false,photos:2,grupo:"toptube",desc:"Top tube (tomara que caia) em preto, justo e versátil. " + TROCA}
+  {slug:"camisa-summer-rosa",name:"Camisa Summer Rosa",category:"Camisas",price:10990,colors:["Rosa"],sizes:["Único (36 ao 40)"],available:true,featured:true,photos:2,imgs:["assets/products/camisa-summer-rosa-1.webp","assets/products/camisa-summer-rosa-2.webp"],desc:"A camisa que traduz leveza e estilo em um só look. A Camisa Summer Rosa traz o clássico das listras em um tecido de tricoline 100% algodão, leve, respirável e com toque macio. Ideal para os dias de calor, combina conforto e sofisticação com um visual descomplicado e moderno. Use aberta com top e shortinho pra um mood mais despojado, ou fechada e com calça para um toque mais elegante. Modelagem soltinha e confortável, listras finas que alongam a silhueta e alta durabilidade. Composição: 100% algodão (tricoline). Tamanho único: veste do 36 ao 40. " + TROCA},
+  {slug:"short-summer-rosa",name:"Short Summer Rosa",category:"Shorts",price:7990,colors:["Rosa"],sizes:[],available:true,featured:true,photos:2,imgs:["assets/products/short-summer-rosa-1.webp","assets/products/short-summer-rosa-2.webp"],desc:"Short listrado em rosa, da linha Summer da BHRISA. Combina com a Camisa Summer Rosa para um conjunto leve e moderno, perfeito para os dias quentes. " + TROCA},
+  {slug:"cropped-gabi-branco",name:"Cropped Gabi Branco",category:"Croppeds",price:6990,colors:["Branco"],sizes:[],available:true,featured:true,photos:2,imgs:["assets/products/cropped-gabi-branco-1.webp","assets/products/cropped-gabi-branco-2.webp"],grupo:"gabi",desc:"Cropped Gabi na cor branca, peça curinga da BHRISA para montar looks do dia a dia à produção da noite. " + TROCA},
+  {slug:"cropped-leo-branco",name:"Cropped Leó Branco",category:"Croppeds",price:7990,colors:["Branco"],sizes:[],available:true,featured:true,photos:2,imgs:["assets/products/cropped-leo-branco-1.webp","assets/products/cropped-leo-branco-2.webp"],desc:"Cropped Leó na cor branca, básico e versátil para combinar com tudo. " + TROCA},
+  {slug:"top-tube-azul-bebe",name:"Top Tube Azul Bebê",category:"Croppeds",price:5990,colors:["Azul bebê"],sizes:[],available:true,featured:true,photos:2,imgs:["assets/products/top-tube-azul-bebe-1.webp","assets/products/top-tube-azul-bebe-2.webp"],grupo:"toptube",desc:"Top tube (tomara que caia) em azul bebê, justo e moderno, para looks fresquinhos de verão. " + TROCA},
+  {slug:"saia-longa-beatriz-preta",name:"Saia Longa Beatriz Preta",category:"Saias",price:7990,colors:["Preto"],sizes:[],available:true,featured:true,photos:2,imgs:["assets/products/saia-longa-beatriz-preta-1.webp","assets/products/saia-longa-beatriz-preta-2.webp"],desc:"Saia longa Beatriz na cor preta, elegante e fluida para produções do dia à noite. " + TROCA},
+  {slug:"vestido-bianca-vermelho",name:"Vestido Bianca Vermelho",category:"Vestidos",price:11990,colors:["Vermelho"],sizes:[],available:true,featured:true,photos:1,imgs:["assets/products/vestido-bianca-vermelho-1.webp"],desc:"Vestido Bianca em vermelho, a peça de impacto da coleção para ocasiões especiais. " + TROCA},
+  {slug:"conjunto-duda-branco",name:"Conjunto Duda Branco",category:"Conjuntos",price:14990,colors:["Branco"],sizes:["PP","P"],available:true,featured:true,photos:2,imgs:["assets/products/conjunto-duda-branco-1.webp","assets/products/conjunto-duda-branco-2.webp"],grupo:"duda",desc:"O Conjunto Duda é a escolha perfeita pra quem ama um visual moderno, ousado e cheio de atitude. Composto por cropped de modelagem justa e saia curta, ele valoriza a silhueta de forma marcante e atual. A sobreposição em tule leve cria um efeito de transparência sofisticado, trazendo informação de moda e elevando a produção. Por ter forma pequena e comprimento curto, é ideal pra quem busca um look fashionista, perfeito para ocasiões noturnas, festas ou produções mais ousadas. Tamanho: PP/P – veste 34 ao 36. Atenção: forma pequena. " + TROCA},
+  {slug:"conjunto-duda-bordo",name:"Conjunto Duda Bordô",category:"Conjuntos",price:14990,colors:["Bordô"],sizes:["PP","P"],available:true,featured:false,photos:2,imgs:["assets/products/conjunto-duda-bordo-1.webp","assets/products/conjunto-duda-bordo-2.webp"],grupo:"duda",desc:"O Conjunto Duda é a escolha perfeita pra quem ama um visual moderno, ousado e cheio de atitude. Composto por cropped de modelagem justa e saia curta, com sobreposição em tule leve que cria um efeito de transparência sofisticado. Forma pequena e comprimento curto: ideal para ocasiões noturnas, festas ou produções mais ousadas. Tamanho: PP/P – veste 34 ao 36. Atenção: forma pequena. " + TROCA},
+  {slug:"conjunto-duda-preto",name:"Conjunto Duda Preto",category:"Conjuntos",price:14990,colors:["Preto"],sizes:["PP","P"],available:true,featured:false,photos:2,imgs:["assets/products/conjunto-duda-preto-1.webp","assets/products/conjunto-duda-preto-2.webp"],grupo:"duda",desc:"O Conjunto Duda é a escolha perfeita pra quem ama um visual moderno, ousado e cheio de atitude. Composto por cropped de modelagem justa e saia curta, com sobreposição em tule leve que cria um efeito de transparência sofisticado. Forma pequena e comprimento curto: ideal para ocasiões noturnas, festas ou produções mais ousadas. Tamanho: PP/P – veste 34 ao 36. Atenção: forma pequena. " + TROCA},
+  {slug:"vestido-natalia-branco",name:"Vestido Natália Branco",category:"Vestidos",price:14990,colors:["Branco"],sizes:[],available:true,featured:false,photos:2,imgs:["assets/products/vestido-natalia-branco-1.webp","assets/products/vestido-natalia-branco-2.webp"],grupo:"natalia",desc:"Vestido Natália na cor branca, leve e elegante para dias de sol e ocasiões especiais. " + TROCA},
+  {slug:"vestido-natalia-preto",name:"Vestido Natália Preto",category:"Vestidos",price:14990,colors:["Preto"],sizes:[],available:true,featured:false,photos:1,imgs:["assets/products/vestido-natalia-preto-1.webp"],grupo:"natalia",desc:"Vestido Natália na cor preta, clássico e sofisticado para qualquer ocasião. " + TROCA},
+  {slug:"vestido-ludmila-off-white",name:"Vestido Ludmila Off White",category:"Vestidos",price:11990,colors:["Off white"],sizes:[],available:true,featured:false,photos:2,imgs:["assets/products/vestido-ludmila-off-white-1.webp","assets/products/vestido-ludmila-off-white-2.webp"],desc:"Vestido Ludmila em off white, delicado e versátil para montar produções leves. " + TROCA},
+  {slug:"cropped-ludmila-azul-marinho",name:"Cropped Ludmila Azul Marinho",category:"Croppeds",price:7990,colors:["Azul marinho"],sizes:[],available:false,featured:false,photos:2,imgs:["assets/products/cropped-ludmila-azul-marinho-1.webp","assets/products/cropped-ludmila-azul-marinho-2.webp"],grupo:"ludmilac",desc:"Cropped Ludmila de alcinha em azul marinho. " + TROCA},
+  {slug:"cropped-ludmila-marrom",name:"Cropped Ludmila Marrom",category:"Croppeds",price:7990,colors:["Marrom"],sizes:[],available:false,featured:false,photos:2,imgs:["assets/products/cropped-ludmila-marrom-1.webp","assets/products/cropped-ludmila-marrom-2.webp"],grupo:"ludmilac",desc:"Cropped Ludmila de alcinha em marrom. " + TROCA},
+  {slug:"cropped-gabi-preto",name:"Cropped Gabi Preto",category:"Croppeds",price:6990,colors:["Preto"],sizes:[],available:false,featured:false,photos:2,imgs:["assets/products/cropped-gabi-preto-1.webp","assets/products/cropped-gabi-preto-2.webp"],grupo:"gabi",desc:"Cropped Gabi na cor preta, peça curinga para montar looks do dia a dia à noite. " + TROCA},
+  {slug:"top-tube-rosa-bebe",name:"Top Tube Rosa Bebê",category:"Croppeds",price:5990,colors:["Rosa bebê"],sizes:[],available:false,featured:false,photos:2,imgs:["assets/products/top-tube-rosa-bebe-1.webp","assets/products/top-tube-rosa-bebe-2.webp"],grupo:"toptube",desc:"Top tube (tomara que caia) em rosa bebê, justo e moderno. " + TROCA},
+  {slug:"top-tube-branco",name:"Top Tube Branco",category:"Croppeds",price:5990,colors:["Branco"],sizes:[],available:false,featured:false,photos:2,imgs:["assets/products/top-tube-branco-1.webp","assets/products/top-tube-branco-2.webp"],grupo:"toptube",desc:"Top tube (tomara que caia) em branco, básico que combina com tudo. " + TROCA},
+  {slug:"top-tube-preto",name:"Top Tube Preto",category:"Croppeds",price:5990,colors:["Preto"],sizes:[],available:false,featured:false,photos:2,imgs:["assets/products/top-tube-preto-1.webp","assets/products/top-tube-preto-2.webp"],grupo:"toptube",desc:"Top tube (tomara que caia) em preto, justo e versátil. " + TROCA}
 ];
 
 var state = { cat:"", query:"", price:"", avail:"", sort:"featured" };
@@ -483,7 +523,7 @@ var cart = []; // {slug, size, qty} — fica só nesta visita, nada é salvo
 var detail = null; // {product, size, qty, photo}
 
 function fmt(cents){ return (cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
-function photo(p, n){ return "assets/products/" + p.slug + "-" + n + ".webp"; }
+function photo(p, n){ if (p.imgs && p.imgs[n-1]) return p.imgs[n-1]; return "assets/products/" + p.slug + "-" + n + ".webp"; }
 function bySlug(slug){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].slug===slug) return PRODUCTS[i]; return null; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
@@ -597,10 +637,11 @@ function closeDetail(){
 }
 function renderDetail(){
   var p = detail.product;
+  var photoCount = (p.imgs && p.imgs.length) ? p.imgs.length : p.photos;
   var thumbs = "";
-  if (p.photos > 1){
+  if (photoCount > 1){
     thumbs = '<div class="thumbs">';
-    for (var i=1;i<=p.photos;i++){
+    for (var i=1;i<=photoCount;i++){
       thumbs += '<button data-photo="' + i + '"' + (detail.photo===i ? ' class="on"' : '') + ' aria-label="Foto ' + i + '"><img src="' + photo(p,i) + '" alt=""></button>';
     }
     thumbs += '</div>';
