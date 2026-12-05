@@ -169,6 +169,7 @@ section{margin-top:42px}
 .card .color{font-size:14px;color:var(--dim)}
 .card .price{font-size:18px;font-weight:600;color:var(--accent-strong);margin-top:auto;padding-top:6px}
 .card .add{margin-top:10px;width:100%;min-height:44px}
+.btn svg{width:22px;height:22px;flex:0 0 auto}
 .card.is-out .photo img{filter:grayscale(.35);opacity:.75}
 .empty{grid-column:1/-1;text-align:center;padding:44px 16px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--dim)}
 .empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
@@ -539,7 +540,7 @@ function toast(msg){
 function cardHTML(p){
   var badge = !p.available ? '<span class="badge out">Esgotado</span>' : (p.featured ? '<span class="badge">Destaque</span>' : '');
   var btn = p.available
-    ? '<button class="btn btn-accent add" data-add="' + p.slug + '">Adicionar ao carrinho</button>'
+    ? '<button class="btn btn-accent add" data-add="' + p.slug + '" aria-label="Adicionar ao carrinho" title="Adicionar ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></button>'
     : '<button class="btn btn-ghost add" data-open="' + p.slug + '">Avise-me</button>';
   return '<div class="card' + (p.available ? '' : ' is-out') + '">' +
     '<button class="card-main" data-open="' + p.slug + '" aria-label="Ver detalhes de ' + esc(p.name) + '">' +
@@ -668,7 +669,7 @@ function renderDetail(){
       '<div class="qty-row"><span class="opt-label" style="margin:0">Quantidade</span>' +
       '<span class="qty"><button data-qty="-1" aria-label="Diminuir">−</button><span>' + detail.qty + '</span><button data-qty="1" aria-label="Aumentar">+</button></span></div>' +
       '<div class="detail-actions">' +
-      '<button class="btn btn-accent" id="dAdd">Adicionar ao carrinho · ' + fmt(p.price * detail.qty) + '</button>' +
+      '<button class="btn btn-accent" id="dAdd" aria-label="Adicionar ao carrinho" title="Adicionar ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></button>' +
       '<a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent("Olá, BHRISA! Tenho interesse no produto: " + p.name + " (" + fmt(p.price) + "). Ainda está disponível?") + '">Perguntar no WhatsApp</a>' +
       '</div>';
   } else {
