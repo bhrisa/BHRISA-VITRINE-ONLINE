@@ -800,7 +800,7 @@ function saveCustomer(){
   if (phone.length < 10) return;
   fetch(SUPABASE_URL + "/rest/v1/clientes", {
     method: "POST",
-    headers: {"apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"},
+    headers: {"apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json",},
     body: JSON.stringify({nome: name || "Cliente", telefone: phone})
   }).catch(function(){});
 }
