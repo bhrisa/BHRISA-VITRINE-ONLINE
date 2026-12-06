@@ -9,10 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--accent:#9B0C0C;--accent-hover:#7A0909;--bg:#fdf4f4;--surface:#fff;--text:#26120f;--dim:#7d5a55;--border:#e5bcbc;--wa:#1faa55}
+:root{--accent:#9B0C0C;--accent-hover:#7A0909;--bg:#fdf4f4;--surface:#fff;--text:#26120f;--dim:#7d5a55;--border:#e5bcbc;--wa:#1faa55;--green:#1e7d46}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:"Jost",system-ui,sans-serif;font-size:16px;line-height:1.5}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
 header{background:var(--accent);color:#fff;padding:18px 0}
 header h1{font-family:"Playfair Display",serif;font-size:26px;letter-spacing:.08em}
 header p{color:#f6d9d9;font-size:15px}
@@ -21,22 +21,38 @@ main{padding:24px 0 48px}
 h2{font-family:"Playfair Display",serif;font-size:22px;margin-bottom:6px}
 .muted{color:var(--dim);font-size:15px}
 label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
-input{width:100%;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;padding:12px 14px;min-height:48px}
+input,select,textarea{width:100%;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;padding:12px 14px;min-height:48px}
+textarea{min-height:90px;resize:vertical}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:600;min-height:48px;cursor:pointer;text-decoration:none}
 .btn-accent{background:var(--accent);color:#fff;width:100%;margin-top:18px}
 .btn-accent:hover{background:var(--accent-hover)}
 .btn-wa{background:var(--wa);color:#fff;padding:10px 18px;font-size:15px;min-height:42px}
 .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:10px 18px;font-size:15px;min-height:42px}
+.btn-danger{background:#fff;color:var(--accent);border:1px solid var(--accent);padding:10px 18px;font-size:15px;min-height:42px}
+.btn-small{padding:8px 14px;font-size:14px;min-height:38px}
 .err{color:var(--accent);font-size:15px;margin-top:12px;display:none}
+.ok{color:var(--green);font-size:15px;margin-top:12px;display:none}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .search{margin-bottom:14px}
 .row{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;flex-wrap:wrap}
 .row .info{flex:1;min-width:180px}
 .row .name{font-weight:600;font-size:17px}
-.row .phone{color:var(--dim);font-size:15px}
+.row .phone,.row .sub{color:var(--dim);font-size:15px}
 .row .date{color:var(--dim);font-size:14px}
+.row img.thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
 .empty{text-align:center;color:var(--dim);padding:40px 10px}
 .hidden{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{flex:1;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:12px;font-size:16px;font-weight:600;color:var(--text);cursor:pointer}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.checkrow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.checkrow input{width:auto;min-height:0}
+.checkrow label{margin:0}
+.oldprice{color:var(--dim);text-decoration:line-through;font-size:14px;margin-left:6px}
+.promo-tag{color:var(--accent);font-weight:600;font-size:14px}
+.stock-out{color:var(--accent);font-weight:600}
+.form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.form-actions .btn{flex:1}
 </style>
 </head>
 <body>
@@ -56,11 +72,60 @@ input{width:100%;border:1px solid var(--border);border-radius:12px;background:va
 
   <div id="panel" class="hidden">
     <div class="topbar">
-      <div><h2>Clientes</h2><p class="muted" id="count"></p></div>
+      <div><h2>Painel da loja</h2><p class="muted">Clientes e produtos da BHRISA</p></div>
       <button class="btn btn-ghost" id="logoutBtn">Sair</button>
     </div>
-    <input class="search" id="search" type="search" placeholder="Buscar por nome ou telefone…">
-    <div id="list"></div>
+    <div class="tabs">
+      <button class="tab on" id="tabClients">Clientes</button>
+      <button class="tab" id="tabProducts">Produtos</button>
+    </div>
+
+    <div id="clientsView">
+      <p class="muted" id="count" style="margin-bottom:12px"></p>
+      <input class="search" id="search" type="search" placeholder="Buscar por nome ou telefone…">
+      <div id="clientList"></div>
+    </div>
+
+    <div id="productsView" class="hidden">
+      <button class="btn btn-accent" id="addProductBtn" style="margin:0 0 16px">+ Adicionar produto</button>
+      <div id="productList"></div>
+    </div>
+
+    <div id="productFormView" class="hidden">
+      <div class="card">
+        <h2 id="formTitle">Editar produto</h2>
+        <label for="fNome">Nome</label>
+        <input id="fNome" type="text" placeholder="Ex.: Vestido Floral Azul">
+        <label for="fCategoria">Categoria</label>
+        <select id="fCategoria">
+          <option>Vestidos</option><option>Conjuntos</option><option>Croppeds</option>
+          <option>Camisas</option><option>Shorts</option><option>Saias</option><option>Outros</option>
+        </select>
+        <label for="fPreco">Preço (R$)</label>
+        <input id="fPreco" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 119.90">
+        <label for="fPromo">Preço da promoção (R$) — vazio = sem promoção</label>
+        <input id="fPromo" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 89.90">
+        <label for="fEstoque">Quantidade em estoque — vazio = sem controle</label>
+        <input id="fEstoque" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 5">
+        <label for="fCores">Cores (separadas por vírgula)</label>
+        <input id="fCores" type="text" placeholder="Ex.: Rosa, Branco">
+        <label for="fTamanhos">Tamanhos (separados por vírgula)</label>
+        <input id="fTamanhos" type="text" placeholder="Ex.: P, M, G">
+        <label for="fDesc">Descrição</label>
+        <textarea id="fDesc" placeholder="Descrição do produto…"></textarea>
+        <label for="fFoto">Foto do produto</label>
+        <input id="fFoto" type="file" accept="image/*">
+        <p class="muted" id="fotoAtual" style="margin-top:8px"></p>
+        <div class="checkrow"><input id="fDisp" type="checkbox" checked><label for="fDisp">Disponível na loja</label></div>
+        <div class="checkrow"><input id="fDest" type="checkbox"><label for="fDest">Mostrar em Destaques</label></div>
+        <div class="form-actions">
+          <button class="btn btn-accent" id="saveProductBtn">Salvar</button>
+          <button class="btn btn-ghost" id="cancelProductBtn">Voltar</button>
+        </div>
+        <p class="err" id="formErr"></p>
+        <p class="ok" id="formOk"></p>
+      </div>
+    </div>
   </div>
 
 </main>
@@ -69,46 +134,178 @@ var SUPABASE_URL = "https://fbbozcyegynauuksgafi.supabase.co";
 var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZiYm96Y3llZ3luYXV1a3NnYWZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MTQyNjQsImV4cCI6MjExMjA5MDI2NH0.jpBv6pzYjhdOXprer7GFtEbJY902u3kZvoCztYOsi10";
 var sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 var allClients = [];
+var allProducts = [];
+var editingSlug = null;
+var editingFotoUrl = null;
 
 function fmtDate(d){ try { return new Date(d).toLocaleDateString("pt-BR"); } catch(e){ return ""; } }
 function digits(p){ return String(p||"").replace(/\D/g,""); }
 function waLink(p){ var d = digits(p); if (d && !d.startsWith("55")) d = "55" + d; return "https://wa.me/" + d + "?text=" + encodeURIComponent("Olá! Aqui é da BHRISA 💛"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function brl(cents){ return (cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function toCents(v){ v = String(v||"").replace(",",".").trim(); if (!v) return null; var n = Math.round(parseFloat(v)*100); return isNaN(n) ? null : n; }
+function slugify(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "produto";
+}
 
-function render(){
+/* ---------- Clientes ---------- */
+function renderClients(){
   var q = (document.getElementById("search").value || "").toLowerCase();
   var list = allClients.filter(function(c){
     return !q || (c.nome||"").toLowerCase().indexOf(q) !== -1 || digits(c.telefone).indexOf(q.replace(/\D/g,"")) !== -1;
   });
   document.getElementById("count").textContent = allClients.length + (allClients.length === 1 ? " cliente cadastrada" : " clientes cadastradas");
-  var box = document.getElementById("list");
+  var box = document.getElementById("clientList");
   if (!list.length){ box.innerHTML = '<div class="card empty">Nenhuma cliente encontrada.</div>'; return; }
   box.innerHTML = list.map(function(c){
     return '<div class="row"><div class="info"><div class="name">' + esc(c.nome) + '</div><div class="phone">' + esc(c.telefone) + '</div><div class="date">Desde ' + fmtDate(c.created_at) + '</div></div>' +
       '<a class="btn btn-wa" href="' + waLink(c.telefone) + '">Chamar no WhatsApp</a></div>';
   }).join("");
 }
-function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-
 async function loadClients(){
   var r = await sb.from("clientes").select("id,nome,telefone,created_at").order("created_at", {ascending:false});
-  if (r.error){ document.getElementById("list").innerHTML = '<div class="card empty">Não consegui carregar a lista. Tente entrar de novo.</div>'; return; }
+  if (r.error){ document.getElementById("clientList").innerHTML = '<div class="card empty">Não consegui carregar a lista. Tente entrar de novo.</div>'; return; }
   allClients = r.data || [];
-  render();
+  renderClients();
+}
+
+/* ---------- Produtos ---------- */
+function stockLabel(p){
+  if (p.disponivel === false) return '<span class="stock-out">Esgotado</span>';
+  if (p.estoque === null || p.estoque === undefined) return 'Em estoque';
+  if (p.estoque <= 0) return '<span class="stock-out">Esgotado</span>';
+  return p.estoque + (p.estoque === 1 ? ' em estoque' : ' em estoque');
+}
+function renderProducts(){
+  var box = document.getElementById("productList");
+  if (!allProducts.length){ box.innerHTML = '<div class="card empty">Nenhum produto cadastrado.</div>'; return; }
+  box.innerHTML = allProducts.map(function(p){
+    var price = p.preco_promocional_centavos
+      ? brl(p.preco_promocional_centavos) + '<span class="oldprice">' + brl(p.preco_centavos) + '</span> <span class="promo-tag">Promoção</span>'
+      : brl(p.preco_centavos);
+    var img = p.foto_url ? '<img class="thumb" src="' + esc(p.foto_url) + '" alt="">' : '';
+    return '<div class="row">' + img + '<div class="info"><div class="name">' + esc(p.nome) + '</div>' +
+      '<div class="sub">' + esc(p.categoria) + ' · ' + price + '</div>' +
+      '<div class="sub">' + stockLabel(p) + (p.destaque ? ' · Destaque' : '') + '</div></div>' +
+      '<button class="btn btn-ghost btn-small" data-edit="' + esc(p.slug) + '">Editar</button>' +
+      '<button class="btn btn-danger btn-small" data-del="' + esc(p.slug) + '">Excluir</button></div>';
+  }).join("");
+  var eds = box.querySelectorAll("[data-edit]");
+  for (var i=0;i<eds.length;i++) eds[i].addEventListener("click", function(){ openProductForm(this.getAttribute("data-edit")); });
+  var dels = box.querySelectorAll("[data-del]");
+  for (var j=0;j<dels.length;j++) dels[j].addEventListener("click", function(){ deleteProduct(this.getAttribute("data-del")); });
+}
+async function loadProducts(){
+  var r = await sb.from("produtos").select("*").order("nome");
+  if (r.error){ document.getElementById("productList").innerHTML = '<div class="card empty">Não consegui carregar os produtos. Tente entrar de novo.</div>'; return; }
+  allProducts = r.data || [];
+  renderProducts();
+}
+function showView(v){
+  document.getElementById("clientsView").classList.toggle("hidden", v !== "clients");
+  document.getElementById("productsView").classList.toggle("hidden", v !== "products");
+  document.getElementById("productFormView").classList.toggle("hidden", v !== "form");
+  document.getElementById("tabClients").classList.toggle("on", v === "clients");
+  document.getElementById("tabProducts").classList.toggle("on", v === "products" || v === "form");
+}
+function openProductForm(slug){
+  editingSlug = slug || null;
+  var p = slug ? allProducts.filter(function(x){ return x.slug === slug; })[0] : null;
+  editingFotoUrl = p ? (p.foto_url || null) : null;
+  document.getElementById("formTitle").textContent = p ? "Editar produto" : "Adicionar produto";
+  document.getElementById("fNome").value = p ? p.nome : "";
+  document.getElementById("fCategoria").value = p ? p.categoria : "Vestidos";
+  document.getElementById("fPreco").value = p ? (p.preco_centavos/100).toFixed(2) : "";
+  document.getElementById("fPromo").value = p && p.preco_promocional_centavos ? (p.preco_promocional_centavos/100).toFixed(2) : "";
+  document.getElementById("fEstoque").value = (p && p.estoque !== null && p.estoque !== undefined) ? p.estoque : "";
+  document.getElementById("fCores").value = p ? p.cores : "";
+  document.getElementById("fTamanhos").value = p ? p.tamanhos : "";
+  document.getElementById("fDesc").value = p ? p.descricao : "";
+  document.getElementById("fFoto").value = "";
+  document.getElementById("fotoAtual").textContent = editingFotoUrl ? "Foto atual já salva. Escolha outra só se quiser trocar." : "Sem foto salva ainda.";
+  document.getElementById("fDisp").checked = p ? !!p.disponivel : true;
+  document.getElementById("fDest").checked = p ? !!p.destaque : false;
+  document.getElementById("formErr").style.display = "none";
+  document.getElementById("formOk").style.display = "none";
+  showView("form");
+}
+async function deleteProduct(slug){
+  var p = allProducts.filter(function(x){ return x.slug === slug; })[0];
+  if (!p) return;
+  if (!confirm("Excluir o produto \"" + p.nome + "\" da loja?")) return;
+  var r = await sb.from("produtos").delete().eq("slug", slug);
+  if (r.error){ alert("Não consegui excluir. Tente de novo."); return; }
+  await loadProducts();
+}
+async function saveProduct(){
+  var err = document.getElementById("formErr"), ok = document.getElementById("formOk");
+  err.style.display = "none"; ok.style.display = "none";
+  var nome = document.getElementById("fNome").value.trim();
+  var preco = toCents(document.getElementById("fPreco").value);
+  if (!nome){ err.textContent = "Coloque o nome do produto."; err.style.display = "block"; return; }
+  if (preco === null){ err.textContent = "Coloque o preço em reais, ex.: 119.90"; err.style.display = "block"; return; }
+  var promo = toCents(document.getElementById("fPromo").value);
+  var estRaw = document.getElementById("fEstoque").value.trim();
+  var estoque = estRaw === "" ? null : parseInt(estRaw, 10);
+  if (estRaw !== "" && (isNaN(estoque) || estoque < 0)){ err.textContent = "Quantidade em estoque inválida."; err.style.display = "block"; return; }
+  var fotoUrl = editingFotoUrl;
+  var file = document.getElementById("fFoto").files[0];
+  if (file){
+    var slugForPhoto = editingSlug || slugify(nome);
+    var path = slugForPhoto + "/" + Date.now() + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    var up = await sb.storage.from("fotos-produtos").upload(path, file, { upsert: true, contentType: file.type });
+    if (up.error){ err.textContent = "Não consegui enviar a foto. Tente de novo."; err.style.display = "block"; return; }
+    var pub = sb.storage.from("fotos-produtos").getPublicUrl(path);
+    fotoUrl = pub.data.publicUrl;
+  }
+  var data = {
+    nome: nome,
+    categoria: document.getElementById("fCategoria").value,
+    preco_centavos: preco,
+    preco_promocional_centavos: promo,
+    cores: document.getElementById("fCores").value.trim(),
+    tamanhos: document.getElementById("fTamanhos").value.split(",").map(function(s){ return s.trim(); }).filter(Boolean).join("/"),
+    disponivel: document.getElementById("fDisp").checked,
+    destaque: document.getElementById("fDest").checked,
+    descricao: document.getElementById("fDesc").value.trim(),
+    estoque: estoque,
+    foto_url: fotoUrl,
+    updated_at: new Date().toISOString()
+  };
+  var r;
+  if (editingSlug){
+    r = await sb.from("produtos").update(data).eq("slug", editingSlug);
+  } else {
+    var slug = slugify(nome);
+    var n = 1, base = slug;
+    while (allProducts.some(function(x){ return x.slug === slug; })){ n++; slug = base + "-" + n; }
+    data.slug = slug;
+    r = await sb.from("produtos").insert(data);
+  }
+  if (r.error){ err.textContent = "Não consegui salvar. Tente de novo."; err.style.display = "block"; return; }
+  ok.textContent = "Produto salvo! Já aparece na vitrine.";
+  ok.style.display = "block";
+  await loadProducts();
+  setTimeout(function(){ showView("products"); }, 700);
+}
+
+/* ---------- Login / sessão ---------- */
+function showPanel(){
+  document.getElementById("loginCard").classList.add("hidden");
+  document.getElementById("panel").classList.remove("hidden");
+  showView("clients");
+  loadClients();
+  loadProducts();
 }
 async function checkSession(){
   var r = await sb.auth.getSession();
   if (r.data && r.data.session){ showPanel(); }
 }
-function showPanel(){
-  document.getElementById("loginCard").classList.add("hidden");
-  document.getElementById("panel").classList.remove("hidden");
-  loadClients();
-}
 document.getElementById("loginBtn").addEventListener("click", async function(){
   var err = document.getElementById("loginErr"); err.style.display = "none";
   var key = document.getElementById("key").value.trim().toUpperCase();
   if (key !== "BHRISA"){ err.textContent = "Chave ou senha inválidas. Confira e tente de novo."; err.style.display = "block"; return; }
-  // A chave é o nome da loja. Por dentro, o login usa a conta da loja no Supabase.
   var r = await sb.auth.signInWithPassword({email: "bhrisayourstyle@gmail.com", password: document.getElementById("password").value});
   if (r.error){ err.textContent = "Chave ou senha inválidas. Confira e tente de novo."; err.style.display = "block"; return; }
   showPanel();
@@ -119,7 +316,12 @@ document.getElementById("logoutBtn").addEventListener("click", async function(){
   document.getElementById("loginCard").classList.remove("hidden");
   document.getElementById("password").value = "";
 });
-document.getElementById("search").addEventListener("input", render);
+document.getElementById("tabClients").addEventListener("click", function(){ showView("clients"); });
+document.getElementById("tabProducts").addEventListener("click", function(){ showView("products"); });
+document.getElementById("addProductBtn").addEventListener("click", function(){ openProductForm(null); });
+document.getElementById("cancelProductBtn").addEventListener("click", function(){ showView("products"); });
+document.getElementById("saveProductBtn").addEventListener("click", saveProduct);
+document.getElementById("search").addEventListener("input", renderClients);
 checkSession();
 </script>
 </body>
