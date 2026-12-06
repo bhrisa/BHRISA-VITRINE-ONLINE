@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9B0C0C">
+<title>BHRISA — Painel da Loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--accent:#9B0C0C;--accent-hover:#7A0909;--bg:#fdf4f4;--surface:#fff;--text:#26120f;--dim:#7d5a55;--border:#e5bcbc;--wa:#1faa55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Jost",system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--accent);color:#fff;padding:18px 0}
+header h1{font-family:"Playfair Display",serif;font-size:26px;letter-spacing:.08em}
+header p{color:#f6d9d9;font-size:15px}
+main{padding:24px 0 48px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+h2{font-family:"Playfair Display",serif;font-size:22px;margin-bottom:6px}
+.muted{color:var(--dim);font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input{width:100%;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;padding:12px 14px;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:600;min-height:48px;cursor:pointer;text-decoration:none}
+.btn-accent{background:var(--accent);color:#fff;width:100%;margin-top:18px}
+.btn-accent:hover{background:var(--accent-hover)}
+.btn-wa{background:var(--wa);color:#fff;padding:10px 18px;font-size:15px;min-height:42px}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:10px 18px;font-size:15px;min-height:42px}
+.err{color:var(--accent);font-size:15px;margin-top:12px;display:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.search{margin-bottom:14px}
+.row{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;flex-wrap:wrap}
+.row .info{flex:1;min-width:180px}
+.row .name{font-weight:600;font-size:17px}
+.row .phone{color:var(--dim);font-size:15px}
+.row .date{color:var(--dim);font-size:14px}
+.empty{text-align:center;color:var(--dim);padding:40px 10px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>BHRISA</h1><p>Painel da loja — só para a dona</p></div></header>
+<main class="wrap">
+
+  <div class="card" id="loginCard">
+    <h2>Entrar</h2>
+    <p class="muted">Use a chave da loja e a senha.</p>
+    <label for="key">Chave</label>
+    <input id="key" type="text" autocomplete="off" placeholder="Nome da loja">
+    <label for="password">Senha</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
+    <button class="btn btn-accent" id="loginBtn">Entrar no painel</button>
+    <p class="err" id="loginErr"></p>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="topbar">
+      <div><h2>Clientes</h2><p class="muted" id="count"></p></div>
+      <button class="btn btn-ghost" id="logoutBtn">Sair</button>
+    </div>
+    <input class="search" id="search" type="search" placeholder="Buscar por nome ou telefone…">
+    <div id="list"></div>
+  </div>
+
+</main>
+<script>
+var SUPABASE_URL = "https://fbbozcyegynauuksgafi.supabase.co";
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZiYm96Y3llZ3luYXV1a3NnYWZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MTQyNjQsImV4cCI6MjExMjA5MDI2NH0.jpBv6pzYjhdOXprer7GFtEbJY902u3kZvoCztYOsi10";
+var sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+var allClients = [];
+
+function fmtDate(d){ try { return new Date(d).toLocaleDateString("pt-BR"); } catch(e){ return ""; } }
+function digits(p){ return String(p||"").replace(/\D/g,""); }
+function waLink(p){ var d = digits(p); if (d && !d.startsWith("55")) d = "55" + d; return "https://wa.me/" + d + "?text=" + encodeURIComponent("Olá! Aqui é da BHRISA 💛"); }
+
+function render(){
+  var q = (document.getElementById("search").value || "").toLowerCase();
+  var list = allClients.filter(function(c){
+    return !q || (c.nome||"").toLowerCase().indexOf(q) !== -1 || digits(c.telefone).indexOf(q.replace(/\D/g,"")) !== -1;
+  });
+  document.getElementById("count").textContent = allClients.length + (allClients.length === 1 ? " cliente cadastrada" : " clientes cadastradas");
+  var box = document.getElementById("list");
+  if (!list.length){ box.innerHTML = '<div class="card empty">Nenhuma cliente encontrada.</div>'; return; }
+  box.innerHTML = list.map(function(c){
+    return '<div class="row"><div class="info"><div class="name">' + esc(c.nome) + '</div><div class="phone">' + esc(c.telefone) + '</div><div class="date">Desde ' + fmtDate(c.created_at) + '</div></div>' +
+      '<a class="btn btn-wa" href="' + waLink(c.telefone) + '">Chamar no WhatsApp</a></div>';
+  }).join("");
+}
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+async function loadClients(){
+  var r = await sb.from("clientes").select("id,nome,telefone,created_at").order("created_at", {ascending:false});
+  if (r.error){ document.getElementById("list").innerHTML = '<div class="card empty">Não consegui carregar a lista. Tente entrar de novo.</div>'; return; }
+  allClients = r.data || [];
+  render();
+}
+async function checkSession(){
+  var r = await sb.auth.getSession();
+  if (r.data && r.data.session){ showPanel(); }
+}
+function showPanel(){
+  document.getElementById("loginCard").classList.add("hidden");
+  document.getElementById("panel").classList.remove("hidden");
+  loadClients();
+}
+document.getElementById("loginBtn").addEventListener("click", async function(){
+  var err = document.getElementById("loginErr"); err.style.display = "none";
+  var key = document.getElementById("key").value.trim().toUpperCase();
+  if (key !== "BHRISA"){ err.textContent = "Chave ou senha inválidas. Confira e tente de novo."; err.style.display = "block"; return; }
+  // A chave é o nome da loja. Por dentro, o login usa a conta da loja no Supabase.
+  var r = await sb.auth.signInWithPassword({email: "bhrisayourstyle@gmail.com", password: document.getElementById("password").value});
+  if (r.error){ err.textContent = "Chave ou senha inválidas. Confira e tente de novo."; err.style.display = "block"; return; }
+  showPanel();
+});
+document.getElementById("logoutBtn").addEventListener("click", async function(){
+  await sb.auth.signOut();
+  document.getElementById("panel").classList.add("hidden");
+  document.getElementById("loginCard").classList.remove("hidden");
+  document.getElementById("password").value = "";
+});
+document.getElementById("search").addEventListener("input", render);
+checkSession();
+</script>
+</body>
+</html>
