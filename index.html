@@ -412,7 +412,7 @@ footer a:hover{color:#fff}
       </div>
       <div>
         <h4>Contato</h4>
-        <a href="https://wa.me/5584999792465">WhatsApp da loja</a>
+        <a href="https://wa.me/5584999792465" target="_blank" rel="noopener">WhatsApp da loja</a>
         <a href="mailto:bhrisayourstyle@gmail.com">bhrisayourstyle@gmail.com</a>
         <p>Natal - RN · Enviamos para todo o Brasil</p>
       </div>
@@ -426,7 +426,7 @@ footer a:hover{color:#fff}
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5584999792465?text=Ol%C3%A1%2C%20BHRISA!%20Vim%20pelo%20cat%C3%A1logo%20digital%20e%20quero%20saber%20mais%20sobre%20um%20produto." aria-label="Falar com a BHRISA no WhatsApp">
+<a class="wa-float" href="https://wa.me/5584999792465?text=Ol%C3%A1%2C%20BHRISA!%20Vim%20pelo%20cat%C3%A1logo%20digital%20e%20quero%20saber%20mais%20sobre%20um%20produto." target="_blank" rel="noopener" aria-label="Falar com a BHRISA no WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.6-.7c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.7 1.8-1.4.2-.6.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3z"/></svg>
 </a>
 
@@ -474,7 +474,7 @@ footer a:hover{color:#fff}
       <p class="foot-note">Frete calculado no atendimento pelo WhatsApp, antes do pagamento.</p>
       <input class="name-field" id="buyerName" type="text" placeholder="Seu nome (opcional)" autocomplete="name">
       <input class="name-field" id="buyerPhone" type="tel" placeholder="Seu WhatsApp com DDD" autocomplete="tel" inputmode="tel">
-      <a class="btn btn-wa" id="checkoutBtn" href="https://wa.me/5584999792465">Finalizar pedido pelo WhatsApp</a>
+      <a class="btn btn-wa" id="checkoutBtn" href="https://wa.me/5584999792465" target="_blank" rel="noopener">Finalizar pedido pelo WhatsApp</a>
       <p class="foot-note" id="checkoutHelp" style="margin-top:10px;margin-bottom:0">Ao tocar no botão, o WhatsApp abre com o pedido já escrito — é só enviar. Se não abrir, use o botão abaixo para copiar o pedido e cole na conversa da loja.</p>
       <button class="btn btn-ghost" id="copyOrderBtn" type="button" style="width:100%;margin-top:8px">Copiar texto do pedido</button>
       <a class="continue-link" href="#catalogo" id="continueLink">Continuar comprando</a>
@@ -669,11 +669,11 @@ function renderDetail(){
       '<span class="qty"><button data-qty="-1" aria-label="Diminuir">−</button><span>' + detail.qty + '</span><button data-qty="1" aria-label="Aumentar">+</button></span></div>' +
       '<div class="detail-actions">' +
       '<button class="btn btn-accent" id="dAdd" aria-label="Adicionar ao carrinho" title="Adicionar ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></button>' +
-      '<a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent("Olá, BHRISA! Tenho interesse no produto: " + p.name + " (" + fmt(p.price) + "). Ainda está disponível?") + '">Perguntar no WhatsApp</a>' +
+      '<a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent("Olá, BHRISA! Tenho interesse no produto: " + p.name + " (" + fmt(p.price) + "). Ainda está disponível?") + '" target="_blank" rel="noopener">Perguntar no WhatsApp</a>' +
       '</div>';
   } else {
     note = '<p class="avail-note">Este produto está <b style="color:var(--accent-strong)">esgotado</b> no momento.</p>';
-    actions = '<div class="detail-actions"><a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent("Olá, BHRISA! Quero ser avisada quando o produto " + p.name + " voltar ao estoque.") + '">Avise-me quando voltar</a></div>';
+    actions = '<div class="detail-actions"><a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent("Olá, BHRISA! Quero ser avisada quando o produto " + p.name + " voltar ao estoque.") + '" target="_blank" rel="noopener">Avise-me quando voltar</a></div>';
   }
   document.getElementById("detailBody").innerHTML =
     '<div class="gallery"><div class="main-photo"><img src="' + photo(p, detail.photo) + '" alt="' + esc(p.name) + '"></div>' + thumbs + '</div>' +
