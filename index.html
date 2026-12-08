@@ -5,37 +5,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#9B0C0C">
-<title>BHRISA — VITRINE ONLINE</title>
-<meta name="description" content="Catálogo digital da BHRISA, moda feminina de Natal - RN. Vestidos, croppeds, conjuntos, saias e mais — veja fotos, preços e peça pelo WhatsApp. Enviamos para todo o Brasil.">
+<title>BHRISA - VITRINE ONLINE</title>
+<meta name="description" content="Catálogo digital da BHRISA, moda feminina de Natal - RN. Vestidos, croppeds, conjuntos, saias e mais. Veja fotos, preços e peça pelo WhatsApp. Enviamos para todo o Brasil.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <meta property="og:title" content="BHRISA — VITRINE ONLINE">
-  <meta property="og:description" content="Catálogo digital da BHRISA, moda feminina de Natal - RN. Vestidos, croppeds, conjuntos, saias e mais — veja fotos, preços e peça pelo WhatsApp. Enviamos para todo o Brasil.">
+  <meta property="og:title" content="BHRISA - VITRINE ONLINE">
+  <meta property="og:description" content="Catálogo digital da BHRISA, moda feminina de Natal - RN. Vestidos, croppeds, conjuntos, saias e mais. Veja fotos, preços e peça pelo WhatsApp. Enviamos para todo o Brasil.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bhrisa.github.io/BHRISA-VITRINE-ONLINE/">
   <meta property="og:image" content="https://bhrisa.github.io/BHRISA-VITRINE-ONLINE/assets/products/camisa-summer-rosa-1.webp">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="Camisa Summer Rosa — BHRISA">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="BHRISA">
-  <link rel="canonical" href="https://bhrisa.github.io/BHRISA-VITRINE-ONLINE/">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ClothingStore",
-    "name": "BHRISA",
-    "description": "Catálogo digital da BHRISA, moda feminina de Natal - RN. Vestidos, croppeds, conjuntos, saias e mais — veja fotos, preços e peça pelo WhatsApp. Enviamos para todo o Brasil.",
-    "url": "https://bhrisa.github.io/BHRISA-VITRINE-ONLINE/",
-    "sameAs": [
-      "https://www.instagram.com/use.bhrisa/",
-      "https://bhrisa.lojavirtualnuvem.com.br/"
-    ]
-  }
-  </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"BHRISA","description":"Catálogo digital da BHRISA, moda feminina de Natal, RN. Vestidos, croppeds, conjuntos, saias e mais. Peça pelo WhatsApp. Enviamos para todo o Brasil.","url":"https://bhrisa.github.io/BHRISA-VITRINE-ONLINE/","sameAs":["https://www.instagram.com/use.bhrisa/"],"address":{"@type":"PostalAddress","addressLocality":"Natal","addressRegion":"RN","addressCountry":"BR"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fotos dos produtos: arquivos em assets/products/ (36 fotos dos 19 produtos). -->
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@0,600;0,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Cor base da loja: #9B0C0C. Esquema fixo em claro de propósito — no modo
    escuro do aparelho a versão anterior trocava o vermelho por um tom claro
@@ -44,7 +26,7 @@
   color-scheme: light;
   --bg:#fdf4f4; --surface:#ffffff; --surface-alt:#f6e0e0; --text:#26120f; --dim:#7d5a55;
   --border:#e5bcbc; --accent:#9B0C0C; --accent-strong:#9B0C0C; --accent-hover:#7A0909; --accent-soft:#f8e7e7;
-  --gold:#b98a2f; --wa:#1faa55; --wa-strong:#178a43;
+  --wa:#1faa55; --wa-strong:#178a43;
   --shadow:0 10px 30px rgba(155,12,12,.18);
   --radius:14px;
 }
@@ -136,7 +118,7 @@ section{margin-top:42px}
 .search-box input{flex:1;border:none;background:none;outline:none;font:inherit;color:var(--text);min-width:0}
 .filter-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .filter-row select{font:inherit;font-size:15px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--text);padding:10px 14px;min-height:44px;max-width:100%}
-.result-count{font-size:15px;color:var(--dim);margin:12px 0 14px;min-height:23px}
+.result-count{font-size:15px;color:var(--dim);margin:12px 0 14px}
 
 /* Product grid */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -275,7 +257,7 @@ footer a:hover{color:#fff}
 
 <header>
   <div class="wrap header-in">
-    <a class="logo" href="#top">BHRI<span>SA</span></a>
+    <a class="logo" href="admin.html" title="Área da BHRISA — entrar">BHRI<span>SA</span></a>
     <nav class="main">
       <a href="#top">Início</a>
       <a href="#destaques">Destaques</a>
@@ -283,6 +265,9 @@ footer a:hover{color:#fff}
       <a href="#sobre">Sobre a loja</a>
     </nav>
     <div class="header-actions">
+      <a class="icon-btn" href="admin.html" aria-label="Área da BHRISA — entrar no painel" title="Área da BHRISA — entrar no painel" style="display:grid;place-items:center;text-decoration:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      </a>
       <button class="icon-btn" id="headCart" aria-label="Abrir carrinho">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
         <span class="cart-count" id="cartCount">0</span>
@@ -294,12 +279,13 @@ footer a:hover{color:#fff}
 <main class="wrap" id="top">
 
   <div class="hero">
-    <img src="assets/hero.webp" alt="Coleção BHRISA — moda feminina" fetchpriority="high" width="1024" height="480">
+    <img src="assets/hero.webp" alt="Coleção BHRISA, moda feminina" fetchpriority="high">
     <div class="hero-veil">
       <div class="hero-text">
         <div class="kicker">Moda feminina · Natal - RN</div>
-        <h1>Bem-vinda à sua nova loja favorita</h1>
-        <p>Peças escolhidas com carinho para você se sentir mais confiante — do look fresquinho de verão à produção da noite.</p>
+        <h1>Bem-vinda à BHRISA</h1>
+        <p>Peças escolhidas com carinho para você se sentir mais confiante, do look fresquinho de verão à produção da noite.</p>
+        <a class="btn btn-accent" href="#catalogo">Ver catálogo</a>
       </div>
     </div>
   </div>
@@ -358,7 +344,7 @@ footer a:hover{color:#fff}
     <div class="info-grid">
       <div class="info-card">
         <h3>A loja</h3>
-        <p>A BHRISA é uma loja de moda feminina de Natal - RN, criada pela Brisa. Cada peça é escolhida com carinho para ajudar você a se sentir mais confiante — do look fresquinho de verão à produção da noite.</p>
+        <p>A BHRISA é uma loja de moda feminina de Natal - RN, criada pela Brisa. Cada peça é escolhida com carinho para ajudar você a se sentir mais confiante, do look fresquinho de verão à produção da noite.</p>
       </div>
       <div class="info-card">
         <h3>Pagamentos</h3>
@@ -404,11 +390,12 @@ footer a:hover{color:#fff}
       </div>
       <div>
         <h4>Redes sociais</h4>
-        <a href="https://www.instagram.com/use.bhrisa/" target="_blank" rel="noopener">Instagram — @use.bhrisa</a>
+        <a href="https://www.instagram.com/use.bhrisa/" target="_blank" rel="noopener">Instagram: @use.bhrisa</a>
         <a href="https://bhrisa.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">Loja oficial</a>
+        <a href="admin.html">Área da BHRISA</a>
       </div>
     </div>
-    <div class="footer-note">BHRISA — Catálogo digital · Preços e disponibilidade conforme a loja oficial</div>
+    <div class="footer-note">BHRISA · Catálogo digital · Preços e disponibilidade conforme a loja oficial</div>
   </div>
 </footer>
 
@@ -461,7 +448,7 @@ footer a:hover{color:#fff}
       <input class="name-field" id="buyerName" type="text" placeholder="Seu nome (opcional)" autocomplete="name">
       <input class="name-field" id="buyerPhone" type="tel" placeholder="Seu WhatsApp com DDD (opcional)" autocomplete="tel" inputmode="tel">
       <a class="btn btn-wa" id="checkoutBtn" href="https://wa.me/5584999792465" target="_blank" rel="noopener">Finalizar pedido pelo WhatsApp</a>
-      <p class="foot-note" id="checkoutHelp" style="margin-top:10px;margin-bottom:0">Ao tocar no botão, o WhatsApp abre com o pedido já escrito — é só enviar. Se não abrir, use o botão abaixo para copiar o pedido e cole na conversa da loja.</p>
+      <p class="foot-note" id="checkoutHelp" style="margin-top:10px;margin-bottom:0">Ao tocar no botão, o WhatsApp abre com o pedido já escrito. É só enviar. Se não abrir, use o botão abaixo para copiar o pedido e cole na conversa da loja.</p>
       <button class="btn btn-ghost" id="copyOrderBtn" type="button" style="width:100%;margin-top:8px">Copiar texto do pedido</button>
       <a class="continue-link" href="#catalogo" id="continueLink">Continuar comprando</a>
     </div>
@@ -500,7 +487,21 @@ var PRODUCTS = [
 ];
 
 var state = { cat:"", query:"", price:"", avail:"", sort:"featured" };
-var cart = []; // {slug, size, qty} — fica só nesta visita, nada é salvo
+var cart = []; // {key, slug, size, qty}, salvo em localStorage ("bhrisa_cart"), mesmo padrao do telefone
+function saveCart(){ try { localStorage.setItem("bhrisa_cart", JSON.stringify(cart)); } catch(e){} }
+function loadCart(){
+  try {
+    var raw = localStorage.getItem("bhrisa_cart"); if (!raw) return;
+    var saved = JSON.parse(raw); if (!Array.isArray(saved)) return;
+    saved.forEach(function(it){
+      var p = bySlug(it.slug); if (!p) return;
+      var qty = Math.max(1, Math.min(10, parseInt(it.qty, 10) || 1));
+      var size = it.size || "";
+      if (size && p.sizes.length && p.sizes.indexOf(size) === -1) size = "";
+      cart.push({ key: cartKey(it.slug, size), slug: it.slug, size: size, qty: qty });
+    });
+  } catch(e){}
+}
 var detail = null; // {product, size, qty, photo}
 
 function fmt(cents){ return (cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
@@ -520,14 +521,14 @@ function toast(msg){
 }
 
 /* ---------- Cards ---------- */
-function cardHTML(p, eager){
+function cardHTML(p){
   var badge = isOut(p) ? '<span class="badge out">Esgotado</span>' : (p.promo != null ? '<span class="badge">Promoção</span>' : (p.featured ? '<span class="badge">Destaque</span>' : ''));
   var btn = !isOut(p)
-    ? '<button class="btn btn-accent add" data-add="' + p.slug + '" aria-label="Adicionar ao carrinho" title="Adicionar ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></button>'
+    ? '<button class="btn btn-accent add" data-add="' + p.slug + '" aria-label="Adicionar ao carrinho" title="Adicionar ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg><span>Adicionar</span></button>'
     : '<button class="btn btn-ghost add" data-open="' + p.slug + '">Avise-me</button>';
   return '<div class="card' + (isOut(p) ? ' is-out' : '') + '">' +
     '<button class="card-main" data-open="' + p.slug + '" aria-label="Ver detalhes de ' + esc(p.name) + '">' +
-    '<span class="photo"><img src="' + esc(photo(p,1)) + '" alt="' + esc(p.name) + '" width="1024" height="1024"' + (eager ? ' fetchpriority="high">' : ' loading="lazy">') + badge + '</span>' +
+    '<span class="photo"><img src="' + esc(photo(p,1)) + '" alt="' + esc(p.name) + '" loading="lazy">' + badge + '</span>' +
     '<span class="info"><span class="cat">' + esc(p.category) + '</span>' +
     '<h3>' + esc(p.name) + '</h3>' +
     '<span class="color">' + esc(p.colors.join(", ")) + (p.sizes.length ? ' · Tam. ' + esc(p.sizes.join("/")) : '') + '</span>' +
@@ -550,7 +551,7 @@ function bindCards(root){
 }
 function renderFeatured(){
   var grid = document.getElementById("featuredGrid");
-  grid.innerHTML = PRODUCTS.filter(function(p){ return p.featured; }).map(function(p,i){ return cardHTML(p, i === 0); }).join("");
+  grid.innerHTML = PRODUCTS.filter(function(p){ return p.featured; }).map(cardHTML).join("");
   bindCards(grid);
 }
 
@@ -602,7 +603,7 @@ function renderCatalog(){
     grid.innerHTML = '<div class="empty"><strong>Nenhum produto encontrado</strong>Tente outro nome, cor ou limpe os filtros para ver o catálogo completo.</div>';
     return;
   }
-  grid.innerHTML = list.map(function(p,i){ return cardHTML(p, i === 0); }).join("");
+  grid.innerHTML = list.map(cardHTML).join("");
   bindCards(grid);
 }
 
@@ -626,7 +627,7 @@ function renderDetail(){
   if (photoCount > 1){
     thumbs = '<div class="thumbs">';
     for (var i=1;i<=photoCount;i++){
-      thumbs += '<button data-photo="' + i + '"' + (detail.photo===i ? ' class="on"' : '') + ' aria-label="Foto ' + i + '"><img src="' + esc(photo(p,i)) + '" alt="" width="1024" height="1024"></button>';
+      thumbs += '<button data-photo="' + i + '"' + (detail.photo===i ? ' class="on"' : '') + ' aria-label="Foto ' + i + '"><img src="' + esc(photo(p,i)) + '" alt=""></button>';
     }
     thumbs += '</div>';
   }
@@ -641,20 +642,20 @@ function renderDetail(){
     if (group.length > 1){
       sibs = '<div class="opt-label">Outras cores</div><div class="siblings">' +
         group.map(function(x){
-          return '<button class="sibling' + (x.slug===p.slug ? ' on' : '') + '" data-sibling="' + x.slug + '"><img src="' + esc(photo(x,1)) + '" alt="" width="1024" height="1024">' + esc(x.colors.join(", ")) + (x.available ? '' : ' · esgotado') + '</button>';
+          return '<button class="sibling' + (x.slug===p.slug ? ' on' : '') + '" data-sibling="' + x.slug + '"><img src="' + esc(photo(x,1)) + '" alt="">' + esc(x.colors.join(", ")) + (x.available ? '' : ' · esgotado') + '</button>';
         }).join("") + '</div>';
     }
   }
   var actions, note;
   if (!isOut(p)){
     note = p.estoque != null
-      ? '<p class="avail-note"><b>Disponível</b> — restam ' + p.estoque + ' em estoque.</p>'
-      : '<p class="avail-note"><b>Disponível</b> — adicione ao carrinho e finalize pelo WhatsApp.</p>';
+      ? '<p class="avail-note"><b>Disponível</b>: restam ' + p.estoque + ' em estoque.</p>'
+      : '<p class="avail-note"><b>Disponível</b>. Adicione ao carrinho e finalize pelo WhatsApp.</p>';
     actions =
       '<div class="qty-row"><span class="opt-label" style="margin:0">Quantidade</span>' +
       '<span class="qty"><button data-qty="-1" aria-label="Diminuir">−</button><span>' + detail.qty + '</span><button data-qty="1" aria-label="Aumentar">+</button></span></div>' +
       '<div class="detail-actions">' +
-      '<button class="btn btn-accent" id="dAdd" aria-label="Adicionar ao carrinho" title="Adicionar ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></button>' +
+      '<button class="btn btn-accent" id="dAdd" aria-label="Adicionar ao carrinho" title="Adicionar ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg><span>Adicionar ao carrinho</span></button>' +
       '<a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent("Olá, BHRISA! Tenho interesse no produto: " + p.name + " (" + fmt(p.price) + "). Ainda está disponível?") + '" target="_blank" rel="noopener">Perguntar no WhatsApp</a>' +
       '</div>';
   } else {
@@ -662,7 +663,7 @@ function renderDetail(){
     actions = '<div class="detail-actions"><a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent("Olá, BHRISA! Quero ser avisada quando o produto " + p.name + " voltar ao estoque.") + '" target="_blank" rel="noopener">Avise-me quando voltar</a></div>';
   }
   document.getElementById("detailBody").innerHTML =
-    '<div class="gallery"><div class="main-photo"><img src="' + esc(photo(p, detail.photo)) + '" alt="' + esc(p.name) + '" width="1024" height="1024"></div>' + thumbs + '</div>' +
+    '<div class="gallery"><div class="main-photo"><img src="' + esc(photo(p, detail.photo)) + '" alt="' + esc(p.name) + '"></div>' + thumbs + '</div>' +
     '<div class="detail-info"><span class="cat">' + esc(p.category) + '</span>' +
     '<h2>' + esc(p.name) + '</h2>' +
     '<div class="price">' + (p.promo != null ? '<span class="oldprice">' + fmt(p.price) + '</span>' + fmt(p.promo) : fmt(p.price)) + '</div>' +
@@ -706,6 +707,7 @@ function addToCart(slug, size, qty){
 function cartTotalQty(){ return cart.reduce(function(s,i){ return s + i.qty; }, 0); }
 function cartTotal(){ return cart.reduce(function(s,i){ var p = bySlug(i.slug); return s + (p ? priceFor(p) * i.qty : 0); }, 0); }
 function renderCart(){
+  saveCart();
   var n = cartTotalQty();
   var badges = [document.getElementById("cartCount"), document.getElementById("cartCountM")];
   badges.forEach(function(b){ b.textContent = n; b.classList.toggle("on", n > 0); });
@@ -720,7 +722,7 @@ function renderCart(){
   foot.style.display = "";
   box.innerHTML = cart.map(function(item, idx){
     var p = bySlug(item.slug);
-    return '<div class="cart-item"><img src="' + esc(photo(p,1)) + '" alt="' + esc(p.name) + '" width="1024" height="1024">' +
+    return '<div class="cart-item"><img src="' + esc(photo(p,1)) + '" alt="' + esc(p.name) + '">' +
       '<div class="ci-info"><h4>' + esc(p.name) + '</h4>' +
       '<div class="ci-var">' + esc(p.colors.join(", ")) + (item.size ? ' · Tam. ' + esc(item.size) : '') + '</div>' +
       '<div class="ci-price">' + fmt(priceFor(p) * item.qty) + '</div>' +
@@ -749,7 +751,7 @@ function buildOrderText(){
   cart.forEach(function(item){
     var p = bySlug(item.slug);
     if (!p) return;
-    lines.push("• " + item.qty + "x " + p.name + (item.size ? " (Tam. " + item.size + ")" : "") + " — " + fmt(priceFor(p) * item.qty));
+    lines.push("• " + item.qty + "x " + p.name + (item.size ? " (Tam. " + item.size + ")" : "") + ": " + fmt(priceFor(p) * item.qty));
   });
   lines.push("", "Total: " + fmt(cartTotal()));
   var nameEl = document.getElementById("buyerName");
@@ -771,14 +773,14 @@ function updateCheckoutLink(){
 function copyOrder(){
   if (!cart.length){ toast("Seu carrinho está vazio"); return; }
   var text = buildOrderText();
-  function done(){ toast("Pedido copiado — cole na conversa do WhatsApp da loja"); }
+  function done(){ toast("Pedido copiado. Cole na conversa do WhatsApp da loja"); }
   function fallbackCopy(){
     var ta = document.createElement("textarea");
     ta.value = text; ta.setAttribute("readonly", "");
     ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
     try { document.execCommand("copy"); done(); }
-    catch (e) { toast("Não foi possível copiar — segure e copie o pedido na tela"); }
+    catch (e) { toast("Não foi possível copiar. Segure e copie o pedido na tela"); }
     document.body.removeChild(ta);
   }
   if (navigator.clipboard && navigator.clipboard.writeText){
@@ -848,24 +850,23 @@ navBtns.forEach(function(btn){
 renderFeatured();
 renderChips();
 renderCatalog();
+loadCart();
 renderCart();
 function mergeProdutos(rows){
-  var changed = false;
   rows.forEach(function(r){
     var data = {name:r.nome, category:r.categoria, price:r.preco_centavos, promo:r.preco_promocional_centavos,
       colors:r.cores ? r.cores.split(",").map(function(s){ return s.trim(); }).filter(Boolean) : [],
       sizes:r.tamanhos ? r.tamanhos.split("/").map(function(s){ return s.trim(); }).filter(Boolean) : [],
       available:r.disponivel, featured:r.destaque, desc:r.descricao, estoque:r.estoque, foto_url:r.foto_url};
     var p = bySlug(r.slug);
-    if (p){ for (var k in data){ var v = data[k]; if (v === null || v === undefined) continue; if (v === "") continue; if (Object.prototype.toString.call(v) === "[object Array]" && !v.length) continue; var old = p[k]; var same = Object.prototype.toString.call(v) === "[object Array]" ? (old && old.join("|") === v.join("|")) : old === v; if (!same){ p[k] = v; changed = true; } } }
-    else { data.slug = r.slug; data.photos = 0; data.imgs = []; data.grupo = ""; PRODUCTS.push(data); changed = true; }
+    if (p){ for (var k in data){ var v = data[k]; if (v === null || v === undefined) continue; if (v === "") continue; if (Object.prototype.toString.call(v) === "[object Array]" && !v.length) continue; p[k] = v; } }
+    else { data.slug = r.slug; data.photos = 0; data.imgs = []; data.grupo = ""; PRODUCTS.push(data); }
   });
-  return changed;
 }
 function loadProdutos(){
   fetch(SUPABASE_URL + "/rest/v1/produtos?select=*", {headers:{"apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY}})
     .then(function(r){ return r.json(); })
-    .then(function(rows){ if (rows && rows.length){ if (mergeProdutos(rows)){ renderFeatured(); renderChips(); renderCatalog(); renderCart(); } } })
+    .then(function(rows){ if (rows && rows.length){ mergeProdutos(rows); renderFeatured(); renderChips(); renderCatalog(); renderCart(); } })
     .catch(function(){});
 }
 loadProdutos();

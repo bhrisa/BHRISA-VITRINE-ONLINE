@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>/* Anti-clickjacking: a pagina nao pode rodar dentro de um iframe de outro site. */if(window.top!==window.self){window.top.location=window.self.location;}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#9B0C0C">
 <title>BHRISA — Painel da Loja</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,13 +63,15 @@ textarea{min-height:90px;resize:vertical}
 
   <div class="card" id="loginCard">
     <h2>Entrar</h2>
-    <p class="muted">Use a chave da loja e a senha.</p>
-    <label for="key">Chave</label>
-    <input id="key" type="text" autocomplete="off" placeholder="Nome da loja">
+    <p class="muted">Use o e-mail da conta da loja e a senha. Primeiro acesso? É o e-mail da loja e a senha que o Lucas te passou. Se não lembrar a senha, use "Esqueci a senha".</p>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" placeholder="E-mail da conta da loja">
     <label for="password">Senha</label>
     <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
     <button class="btn btn-accent" id="loginBtn">Entrar no painel</button>
+    <button class="btn btn-ghost" id="forgotBtn" type="button" style="width:100%;margin-top:10px">Esqueci a senha</button>
     <p class="err" id="loginErr"></p>
+    <p class="ok" id="loginOk"></p>
   </div>
 
   <div id="panel" class="hidden">
@@ -302,13 +306,29 @@ async function checkSession(){
   var r = await sb.auth.getSession();
   if (r.data && r.data.session){ showPanel(); }
 }
+/* Trava simples contra tentativas repetidas de senha: 5 erros seguidos bloqueiam por 60 segundos (so neste navegador; nao trava a conta). */
+var loginFails = 0, loginBlockedUntil = 0;
+function loginFailed(){ loginFails++; if (loginFails >= 5){ loginBlockedUntil = Date.now() + 60000; loginFails = 0; } }
 document.getElementById("loginBtn").addEventListener("click", async function(){
   var err = document.getElementById("loginErr"); err.style.display = "none";
-  var key = document.getElementById("key").value.trim().toUpperCase();
-  if (key !== "BHRISA"){ err.textContent = "Chave ou senha inválidas. Confira e tente de novo."; err.style.display = "block"; return; }
-  var r = await sb.auth.signInWithPassword({email: "bhrisayourstyle@gmail.com", password: document.getElementById("password").value});
-  if (r.error){ err.textContent = "Chave ou senha inválidas. Confira e tente de novo."; err.style.display = "block"; return; }
+  var wait = Math.ceil((loginBlockedUntil - Date.now())/1000);
+  if (wait > 0){ err.textContent = "Muitas tentativas. Aguarde " + wait + " segundos e tente de novo."; err.style.display = "block"; return; }
+  var email = document.getElementById("email").value.trim();
+  if (!email){ err.textContent = "Digite o e-mail da conta da loja."; err.style.display = "block"; return; }
+  var r = await sb.auth.signInWithPassword({email: email, password: document.getElementById("password").value});
+  if (r.error){ loginFailed(); err.textContent = "E-mail ou senha inválidos. Confira e tente de novo."; err.style.display = "block"; return; }
+  loginFails = 0; loginBlockedUntil = 0;
   showPanel();
+});
+document.getElementById("forgotBtn").addEventListener("click", async function(){
+  var err = document.getElementById("loginErr"); err.style.display = "none";
+  var ok = document.getElementById("loginOk"); ok.style.display = "none";
+  var email = document.getElementById("email").value.trim();
+  if (!email){ err.textContent = "Digite o e-mail da conta da loja para receber o link de recuperação."; err.style.display = "block"; return; }
+  var r = await sb.auth.resetPasswordForEmail(email, {redirectTo: window.location.href});
+  if (r.error){ err.textContent = "Não consegui enviar o link. Confira o e-mail e tente de novo."; err.style.display = "block"; return; }
+  ok.textContent = "Link de recuperação enviado. Confira a caixa de entrada do e-mail.";
+  ok.style.display = "block";
 });
 document.getElementById("logoutBtn").addEventListener("click", async function(){
   await sb.auth.signOut();
