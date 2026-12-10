@@ -823,7 +823,7 @@ function renderCart(){
   }
   byId("cartTotal").textContent = fmt(cartTotal());
   updateCheckoutLink();
-  var inc = box.querySelectorAll("[data-inc]"), dec = box.querySelectorAll("[data-dec]"), rem = box.querySelectorAll("[data-remove]");
+  var inc = box.querySelectorAll("[data-inc]"), dec = box.querySelectorAll("[data-dec]"), rem = box.querySelectorAll("[data-rem]");
   inc.forEach(function(b){ b.addEventListener("click", function(){ var it = cart[+b.getAttribute("data-inc")]; var p = findProduct(it.slug); var maxQ = p && p.estoque != null ? p.estoque : 10; it.qty = Math.min(maxQ, it.qty + 1); renderCart(); }); });
   dec.forEach(function(b){ b.addEventListener("click", function(){ var it=cart[+b.getAttribute("data-dec")]; it.qty--; if (it.qty<1) cart.splice(+b.getAttribute("data-dec"),1); renderCart(); }); });
   rem.forEach(function(b){ b.addEventListener("click", function(){ cart.splice(+b.getAttribute("data-rem"),1); renderCart(); }); });
